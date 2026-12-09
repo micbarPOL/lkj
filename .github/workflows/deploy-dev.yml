@@ -1,0 +1,59 @@
+name: Deploy development frontend
+
+on:
+  push:
+    branches: [dev]
+    paths:
+      - web/**
+      - .github/workflows/deploy-dev.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: true
+
+env:
+  AWS_REGION: us-west-2
+  STACK_NAME: lkj-dev
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::304765577029:role/lkj-dev-github-deploy
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Read infrastructure outputs
+        id: outputs
+        run: |
+          bucket=$(aws cloudformation describe-stacks \
+            --stack-name "$STACK_NAME" \
+            --query "Stacks[0].Outputs[?OutputKey=='WebsiteBucketName'].OutputValue" \
+            --output text)
+          distribution=$(aws cloudformation describe-stacks \
+            --stack-name "$STACK_NAME" \
+            --query "Stacks[0].Outputs[?OutputKey=='CloudFrontDistributionId'].OutputValue" \
+            --output text)
+          test -n "$bucket" -a "$bucket" != "None"
+          test -n "$distribution" -a "$distribution" != "None"
+          echo "bucket=$bucket" >> "$GITHUB_OUTPUT"
+          echo "distribution=$distribution" >> "$GITHUB_OUTPUT"
+
+      - name: Upload frontend
+        run: aws s3 sync web/ "s3://${{ steps.outputs.outputs.bucket }}/" --delete
+
+      - name: Invalidate CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${{ steps.outputs.outputs.distribution }}" \
+            --paths "/*"

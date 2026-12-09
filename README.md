@@ -1,44 +1,23 @@
 # Moj Projekt
 
-## Opis
-Moj Projekt to aplikacja, która ma na celu [krótkie opisanie celu projektu]. 
+Aplikacja rezerwacyjna dla administratorów, trenerów i uczniów. Repozytorium zawiera obecnie szkielet frontendu oraz podstawową infrastrukturę AWS dla środowiska `dev`.
 
-## Instalacja
-Aby zainstalować projekt, wykonaj następujące kroki:
+## AWS dev
 
-1. Sklonuj repozytorium:
-   ```
-   git clone [URL do repozytorium]
-   ```
-2. Przejdź do katalogu projektu:
-   ```
-   cd moj-projekt
-   ```
-3. Zainstaluj zależności:
-   ```
-   [komenda do instalacji zależności, np. npm install lub pip install -r requirements.txt]
-   ```
+Infrastruktura działa w regionie `us-west-2` i obejmuje:
 
-## Uruchamianie
-Aby uruchomić aplikację, użyj następującej komendy:
-```
-[komenda do uruchomienia aplikacji]
-```
+- prywatny bucket S3,
+- publiczny adres CloudFront z OAC,
+- Cognito User Pool z grupami `admin`, `trainer`, `student`,
+- wdrażanie przez GitHub Actions i OIDC bez statycznych kluczy AWS.
 
-## Użycie
-[Opis jak używać aplikacji, przykłady komend lub funkcji]
+Szczegóły i komendy wdrożeniowe znajdują się w `docs/aws-dev.md`.
 
-## Testowanie
-Aby uruchomić testy, użyj następującej komendy:
-```
-[komenda do uruchomienia testów]
-```
+## Frontend
+
+Aktualny frontend demonstracyjny znajduje się w `web/index.html`. Każdy push do gałęzi `dev`, który zmienia katalog `web/`, uruchamia workflow wdrożeniowy.
 
 ## Dokumentacja
-Dokumentacja projektu znajduje się w katalogu `docs`. Możesz tam znaleźć szczegółowe informacje na temat funkcjonalności i sposobu użycia aplikacji.
 
-## Wkład
-Jeśli chcesz przyczynić się do rozwoju projektu, zapoznaj się z plikiem CONTRIBUTING.md.
-
-## Licencja
-Ten projekt jest objęty licencją [nazwa licencji]. Szczegóły znajdziesz w pliku LICENSE.
+- `docs/aws-dev.md` — infrastruktura AWS, wdrażanie i kolejne etapy.
+- `infra/cloudformation/dev.yml` — źródło infrastruktury CloudFormation.

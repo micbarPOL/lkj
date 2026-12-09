@@ -1,0 +1,25 @@
+# Local environment and operating-system files
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# AWS and infrastructure artifacts
+.aws-sam/
+.cdk.out/
+infra/**/node_modules/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# Application dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+
+# Python artifacts
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
