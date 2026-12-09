@@ -11,7 +11,7 @@ Infrastruktura działa w regionie `us-west-2` i obejmuje:
 - Cognito User Pool z grupami `admin`, `trainer`, `student`,
 - wdrażanie przez GitHub Actions i OIDC bez statycznych kluczy AWS.
 
-Szczegóły i komendy wdrożeniowe znajdują się w `docs/aws-dev.md`.
+Szczegóły i komendy wdrożeniowe znajdują się w `infra/README.md`.
 
 ## Frontend
 
@@ -19,5 +19,5 @@ Aktualny frontend demonstracyjny znajduje się w `web/index.html`. Każdy push d
 
 ## Dokumentacja
 
-- `docs/aws-dev.md` — infrastruktura AWS, wdrażanie i kolejne etapy.
+- `infra/README.md` — infrastruktura AWS, wdrażanie i kolejne etapy.
 - `infra/cloudformation/dev.yml` — źródło infrastruktury CloudFormation.
